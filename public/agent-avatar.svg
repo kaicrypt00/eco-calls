@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <radialGradient id="eco-bg-glow" cx="50%" cy="44%" r="60%">
+      <stop offset="0%" stop-color="#0c2f59" />
+      <stop offset="55%" stop-color="#041229" />
+      <stop offset="100%" stop-color="#010917" />
+    </radialGradient>
+    <linearGradient id="eco-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8cce8" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#5a8ab0" />
+    </linearGradient>
+    <linearGradient id="eco-visor" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#5a8ab0" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#a8cce8" />
+    </linearGradient>
+    <linearGradient id="eco-armor-fill" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#0e2240" />
+      <stop offset="55%" stop-color="#061428" />
+      <stop offset="100%" stop-color="#020b18" />
+    </linearGradient>
+    <linearGradient id="eco-armor-inner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0a1b36" />
+      <stop offset="100%" stop-color="#030d1d" />
+    </linearGradient>
+    <linearGradient id="eco-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="48%" stop-color="#94a3b8" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <filter id="eco-neon-soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="eco-eye-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Eco navy backdrop -->
+  <rect width="256" height="256" rx="48" fill="url(#eco-bg-glow)" />
+
+  <!-- Precision circular orbital rings -->
+  <circle cx="128" cy="128" r="110" stroke="#366184" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
+  <circle cx="128" cy="128" r="94" stroke="url(#eco-grad)" stroke-width="1.5" stroke-dasharray="140 60 32 60" stroke-linecap="round" opacity="0.5" />
+
+  <!-- Subtle atmospheric backlight behind head -->
+  <ellipse cx="128" cy="126" rx="64" ry="64" fill="#38bdf8" opacity="0.11" />
+  <ellipse cx="128" cy="134" rx="48" ry="44" fill="#5a8ab0" opacity="0.09" />
+
+  <!-- Shoulders / tactical collar -->
+  <path d="M44 236 L58 194 L88 182 L128 192 L168 182 L198 194 L212 236 Z" fill="url(#eco-armor-fill)" stroke="#366184" stroke-width="2" stroke-linejoin="round" />
+  <path d="M88 182 L106 206 L150 206 L168 182" fill="none" stroke="url(#eco-visor)" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+  <path d="M112 216 L144 216" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Side antenna / comms fins -->
+  <path d="M58 106 L44 96 L44 136 L58 144 Z" fill="#061428" stroke="#366184" stroke-width="2" stroke-linejoin="round" />
+  <path d="M198 106 L212 96 L212 136 L198 144 Z" fill="#061428" stroke="#366184" stroke-width="2" stroke-linejoin="round" />
+  <line x1="48" y1="106" x2="48" y2="128" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="208" y1="106" x2="208" y2="128" stroke="#a8cce8" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Upper antenna needle -->
+  <line x1="49" y1="96" x2="49" y2="62" stroke="#366184" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="49" cy="59" r="3.5" fill="#38bdf8" filter="url(#eco-eye-glow)" />
+
+  <!-- Outer helmet shell -->
+  <path d="M74 62 L128 44 L182 62 L198 98 L194 146 L162 184 L128 194 L94 184 L62 146 L58 98 Z" fill="url(#eco-armor-fill)" stroke="url(#eco-grad)" stroke-width="2" stroke-linejoin="round" />
+
+  <!-- Inner helmet faceplate -->
+  <path d="M84 74 L128 58 L172 74 L182 102 L178 142 L154 172 L128 180 L102 172 L78 142 L74 102 Z" fill="url(#eco-armor-inner)" stroke="#366184" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- Metallic EC brow crest -->
+  <g transform="translate(110, 71)" opacity="0.96">
+    <path d="M11 0 H27 L36 8 H29 L24 4 H13 L6 10 V16 L13 22 H24 L29 18 H36 L27 26 H11 L0 17 V9 Z" fill="url(#eco-chrome)" />
+    <path d="M12 10 H24 L21 13 H12 Z" fill="#38bdf8" />
+    <path d="M12 15 H21 L24 18 H12 Z" fill="#a8cce8" />
+  </g>
+
+  <!-- Cyber visor frame -->
+  <path d="M74 108 L112 114 L144 114 L182 108 L176 138 L142 144 L114 144 L80 138 Z" fill="#020a16" stroke="url(#eco-visor)" stroke-width="2.5" stroke-linejoin="round" filter="url(#eco-neon-soft)" />
+
+  <!-- Inner visor scanline -->
+  <path d="M84 126 L172 126" stroke="#366184" stroke-width="1" opacity="0.7" />
+
+  <!-- Glowing cybernetic optics -->
+  <path d="M90 120 L114 124 L110 132 L88 128 Z" fill="#38bdf8" filter="url(#eco-eye-glow)" />
+  <path d="M93 122 L111 125 L108 129 L91 126 Z" fill="#e0f2fe" />
+
+  <path d="M166 120 L142 124 L146 132 L168 128 Z" fill="#38bdf8" filter="url(#eco-eye-glow)" />
+  <path d="M163 122 L145 125 L148 129 L165 126 Z" fill="#e0f2fe" />
+
+  <!-- Center telemetry core diamond -->
+  <polygon points="128,121 133,127 128,133 123,127" fill="#a8cce8" filter="url(#eco-eye-glow)" />
+
+  <!-- Chin vent / acoustic grille -->
+  <path d="M108 156 L148 156 L140 171 L116 171 Z" fill="#030d1e" stroke="#366184" stroke-width="1.5" stroke-linejoin="round" />
+  <line x1="118" y1="160" x2="118" y2="168" stroke="#5a8ab0" stroke-width="2" stroke-linecap="round" />
+  <line x1="128" y1="160" x2="128" y2="168" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+  <line x1="138" y1="160" x2="138" y2="168" stroke="#a8cce8" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Corner telemetry brackets -->
+  <path d="M26 42 L26 26 L42 26" stroke="#5a8ab0" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+  <path d="M214 26 L230 26 L230 42" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+  <path d="M26 214 L26 230 L42 230" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+  <path d="M214 230 L230 230 L230 214" stroke="#a8cce8" stroke-width="2" stroke-linecap="round" opacity="0.45" />
+</svg>

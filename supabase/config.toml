@@ -1,0 +1,2 @@
+[functions.eco-sync]
+verify_jwt = false

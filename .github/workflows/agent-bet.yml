@@ -1,0 +1,44 @@
+name: Eco Agent - Daily Bets
+
+on:
+  schedule:
+    # 8:00 AM UTC every day
+    - cron: '0 8 * * *'
+  # Manual trigger: GitHub repo → Actions tab → "Eco Agent - Daily Bets" → "Run workflow"
+  workflow_dispatch:
+
+concurrency:
+  group: eco-agent-bet
+  cancel-in-progress: false
+
+jobs:
+  place-bets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'agent/package.json'
+
+      - name: Install agent dependencies
+        run: npm install
+        working-directory: agent
+
+      - name: Run Eco Agent betting agent
+        run: node agent.js
+        working-directory: agent
+        env:
+          AGENT_WALLET_KEY:          ${{ secrets.AGENT_WALLET_KEY || secrets.AGENT_PRIVATE_KEY }}
+          AGENT_PRIVATE_KEY:         ${{ secrets.AGENT_WALLET_KEY || secrets.AGENT_PRIVATE_KEY }}
+          OPENROUTER_API_KEY:        ${{ secrets.OPENROUTER_API_KEY }}
+          SUPABASE_URL:              ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY:       ${{ secrets.SUPABASE_SECRET_KEY }}
+          BETTING_POOL_ADDRESS:      ${{ secrets.BETTING_POOL_ADDRESS }}
+

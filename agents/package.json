@@ -1,0 +1,9 @@
+{
+  "name": "eco-calls-x-resolver",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.112.1",
+    "viem": "^2.55.11"
+  }
+}

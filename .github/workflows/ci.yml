@@ -1,0 +1,48 @@
+name: Eco Calls — CI Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install frontend dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Lint check (oxlint --type-aware)
+        run: npx oxlint --type-aware src
+
+      - name: Production Vite build
+        run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_placeholder
+          VITE_WALLETCONNECT_PROJECT_ID: ci-placeholder-wc-id
+          VITE_BETTING_POOL_ADDRESS: 0x31E01cA9d1aFeb72544e45bee63130D22513a94F
+          VITE_PROFILE_REGISTRY_ADDRESS: 0xD7b60891729bC02F8C786Dafb479CD6152f57925
+          VITE_ACHIEVEMENT_REGISTRY_ADDRESS: 0x2D39e86DB1c4AB8FdA71041A2EE3EC98899a17d2
+
+      - name: Syntax check autonomous bots
+        run: |
+          node --check agent/agent.js
+          node --check agent/claim.js
+          node --check agent/setup.js
+          node --check agents/x-resolver.js
+          node --check agents/ecosystem-resolver.js

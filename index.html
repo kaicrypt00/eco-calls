@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="preload" as="image" href="/eco-symbol.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://www.eco-calls.xyz/" />
+    <meta name="description" content="Eco Calls — The decentralized ecosystem prediction protocol built on Arc. Call what happens next." />
+    <meta property="og:url" content="https://www.eco-calls.xyz/" />
+    <meta property="og:title" content="Eco Calls — Decentralized Prediction Protocol" />
+    <meta property="og:description" content="The decentralized prediction protocol built on Arc. Predict ecosystem events and earn with native USDC." />
+    <meta property="og:image" content="https://www.eco-calls.xyz/eco-symbol.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Eco Calls — Decentralized Prediction Protocol" />
+    <meta name="twitter:description" content="The decentralized prediction protocol built on Arc. Predict ecosystem events and earn with native USDC." />
+    <meta name="twitter:image" content="https://www.eco-calls.xyz/eco-symbol.png" />
+    <title>Eco Calls | Decentralized Prediction Protocol</title>
+
+    <!-- Phase 1: Branded orbital CSS pre-loader — matches AppLoader seamlessly before React mounts -->
+    <style>
+      html, body {
+        margin: 0;
+        background-color: #020617;
+        color: #E4E8EC;
+      }
+      #arc-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 999999;
+        background:
+          radial-gradient(ellipse 56% 48% at 0% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(56, 189, 248, 0.04) 44%, transparent 72%),
+          radial-gradient(ellipse 60% 50% at 100% 100%, rgba(74, 128, 176, 0.14) 0%, rgba(107, 158, 200, 0.05) 44%, transparent 74%),
+          radial-gradient(circle at 50% 44%, rgba(56, 189, 248, 0.09) 0%, transparent 56%),
+          #020617;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+        transition: opacity 0.25s ease;
+      }
+      #arc-preloader.fade {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .apl-waves {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .apl-orbit-outer {
+        position: absolute;
+        width: min(500px, 86vw);
+        height: min(500px, 86vw);
+        border-radius: 50%;
+        border: 1px solid rgba(107, 158, 200, 0.1);
+        pointer-events: none;
+      }
+      .apl-crystal {
+        position: absolute;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 0 8px 2px rgba(56, 189, 248, 0.5), 0 0 14px 2px rgba(107, 158, 200, 0.35);
+        pointer-events: none;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+        animation: apl-twinkle 3.4s ease-in-out infinite;
+      }
+      .apl-rings {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+      }
+      .apl-orbit-tilt {
+        position: absolute;
+        width: 196px;
+        height: 64px;
+        border-radius: 50%;
+        border: 1px solid rgba(107, 158, 200, 0.26);
+        transform: rotate(-16deg);
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.14);
+        pointer-events: none;
+      }
+      .apl-ring-glow {
+        position: absolute;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, #a8cce8, #38bdf8, #366184, rgba(56,189,248,0.12), #a8cce8);
+        -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+        mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
+        filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.42));
+        will-change: transform;
+        backface-visibility: hidden;
+        animation: apl-spin 2s linear infinite;
+      }
+      .apl-ring-inner {
+        position: absolute;
+        width: 78px;
+        height: 78px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        border: 1px solid transparent;
+        border-bottom-color: rgba(168, 204, 232, 0.45);
+        will-change: transform;
+        backface-visibility: hidden;
+        animation: apl-spin 2.8s linear infinite reverse;
+      }
+      .apl-badge {
+        position: relative;
+        z-index: 1;
+        width: 64px;
+        height: 64px;
+        box-sizing: border-box;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.16), #041126 76%);
+        border: 1px solid rgba(107, 158, 200, 0.34);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.16), 0 0 22px rgba(56, 189, 248, 0.22);
+      }
+      .apl-badge img {
+        width: 34px;
+        height: 34px;
+        object-fit: contain;
+        display: block;
+        transform: translateY(-1px);
+        filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.35));
+      }
+      .apl-title {
+        font-size: clamp(28px, 4vw, 34px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        margin-bottom: 6px;
+        background: linear-gradient(180deg, #FFFFFF 0%, #E4E8EC 74%, #98A9BA 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        position: relative;
+      }
+      .apl-sub {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 13.5px;
+        color: #98A9BA;
+        margin-bottom: 24px;
+        letter-spacing: 0.02em;
+        position: relative;
+      }
+      .apl-bar-track {
+        width: min(270px, 74vw);
+        height: 4px;
+        border-radius: 999px;
+        background: rgba(8, 22, 46, 0.9);
+        border: 1px solid rgba(107, 158, 200, 0.28);
+        overflow: hidden;
+        margin-bottom: 14px;
+        position: relative;
+      }
+      .apl-bar-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #366184 0%, #38bdf8 55%, #a8cce8 100%);
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+        transition: width 0.08s linear;
+      }
+      .apl-status {
+        font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #98A9BA;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        position: relative;
+      }
+      @keyframes apl-spin {
+        0% { transform: rotate(0deg) translateZ(0); }
+        100% { transform: rotate(360deg) translateZ(0); }
+      }
+      @keyframes apl-twinkle {
+        0%, 100% { opacity: 0.28; transform: translateZ(0) scale(0.9); }
+        50% { opacity: 1; transform: translateZ(0) scale(1.25); }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Phase 1: Branded pre-loader visible before React JS even parses -->
+    <div id="arc-preloader">
+      <svg class="apl-waves" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="aplCurveTL" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#366184" stop-opacity="0" />
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#a8cce8" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="aplCurveBR" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="50%" stop-color="#6B9EC8" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#a8cce8" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M 0,255 C 180,220 305,120 375,0" fill="none" stroke="url(#aplCurveTL)" stroke-width="1.25" />
+        <path d="M 1030,900 C 1110,775 1245,675 1440,635" fill="none" stroke="url(#aplCurveBR)" stroke-width="1.25" />
+      </svg>
+      <div class="apl-orbit-outer"></div>
+      <div class="apl-crystal" style="width:2.5px;height:2.5px;left:18%;top:28%;animation-delay:0.2s;"></div>
+      <div class="apl-crystal" style="width:2px;height:2px;left:32%;top:46%;animation-delay:1.1s;"></div>
+      <div class="apl-crystal" style="width:3px;height:3px;left:69%;top:41%;animation-delay:0.6s;"></div>
+      <div class="apl-crystal" style="width:2px;height:2px;left:82%;top:30%;animation-delay:1.6s;"></div>
+      <div class="apl-crystal" style="width:2px;height:2px;left:14%;top:64%;animation-delay:0.9s;"></div>
+      <div class="apl-crystal" style="width:2.5px;height:2.5px;left:76%;top:69%;animation-delay:1.9s;"></div>
+
+      <div class="apl-rings">
+        <div class="apl-orbit-tilt"></div>
+        <div class="apl-ring-glow"></div>
+        <div class="apl-ring-inner"></div>
+        <div class="apl-badge">
+          <img src="/eco-symbol.png" alt="Eco Calls" />
+        </div>
+      </div>
+      <div class="apl-title">Eco Calls</div>
+      <div class="apl-sub">Ecosystem Prediction Markets · Built on Arc</div>
+      <div class="apl-bar-track"><div id="apl-bar-fill" class="apl-bar-fill"></div></div>
+      <div class="apl-status">LOADING — INITIALIZING ARENA</div>
+    </div>
+
+    <div id="root"></div>
+
+    <!-- Phase 2: Fire Supabase REST fetches immediately — in parallel with JS bundle download.
+         Results stored in window.__prefetch__ so DataPrefetchContext can consume them
+         instead of firing duplicate requests after React mounts. -->
+    <script>
+      (function () {
+        var startedAt = Date.now()
+        window.__ARC_LOAD_START__ = startedAt
+        var barEl = document.getElementById('apl-bar-fill')
+        var alive = true
+        var tickPreBar = function () {
+          if (!alive || !barEl) return
+          var elapsed = Date.now() - startedAt
+          var pct = Math.min(42, Math.max(4, Math.round((elapsed / 1400) * 42)))
+          barEl.style.width = pct + '%'
+          if (pct < 42) requestAnimationFrame(tickPreBar)
+        }
+        requestAnimationFrame(tickPreBar)
+
+        // Hand off seamlessly to React's AppLoader once root mounts (next frame avoids ring ghosting)
+        var dismissPreloader = function (immediate) {
+          alive = false
+          var el = document.getElementById('arc-preloader')
+          if (!el) return
+          if (immediate) {
+            if (el.parentNode) el.parentNode.removeChild(el)
+            return
+          }
+          el.classList.add('fade')
+          setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el) }, 280)
+        }
+        var rootEl = document.getElementById('root')
+        if (rootEl) {
+          var observer = new MutationObserver(function () {
+            if (rootEl.children.length > 0) {
+              requestAnimationFrame(function () { dismissPreloader(true) })
+              observer.disconnect()
+            }
+          })
+          observer.observe(rootEl, { childList: true })
+          // Safety fallback in case mount stalls
+          setTimeout(function () { dismissPreloader(false) }, 8000)
+        }
+
+        var url = '%VITE_SUPABASE_URL%'
+        var key = '%VITE_SUPABASE_PUBLISHABLE_KEY%'
+        if (!url || !key || url.startsWith('%')) return // dev fallback — env not injected
+
+        var headers = { 'apikey': key, 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' }
+
+        var pPredictions = fetch(
+          url + '/rest/v1/predictions_display?select=*&status=neq.deleted&order=deadline.asc',
+          { headers: headers }
+        ).then(function (r) { return r.ok ? r.json() : [] }).catch(function () { return [] })
+
+        var pLeaderboard = fetch(
+          url + '/rest/v1/leaderboard?select=*&order=total_pnl.desc&limit=1000',
+          { headers: headers }
+        ).then(function (r) { return r.ok ? r.json() : [] }).catch(function () { return [] })
+
+        // Store the in-flight promises so DataPrefetchContext can await them
+        window.__prefetch__ = {
+          predictions: pPredictions,
+          leaderboard: pLeaderboard,
+        }
+      })()
+    </script>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
